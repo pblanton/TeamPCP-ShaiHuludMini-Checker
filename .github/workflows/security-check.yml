@@ -1,0 +1,100 @@
+name: Supply Chain Security Check
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    # Run daily at 2 AM UTC
+    - cron: '0 2 * * *'
+
+jobs:
+  supply-chain-security:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+      with:
+        fetch-depth: 0
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+        cache: 'npm'
+    
+    - name: Setup Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+    
+    - name: Make scripts executable
+      run: |
+        chmod +x ./scripts/*.sh
+        chmod +x ./scripts/*.py
+    
+    - name: Run bash security check
+      id: bash-check
+      run: ./scripts/supply-chain-checker.sh .
+      continue-on-error: true
+    
+    - name: Run Python analysis
+      id: python-check
+      run: python3 ./scripts/supply-chain-analyzer.py .
+      continue-on-error: true
+    
+    - name: Run npm audit
+      id: npm-audit
+      run: npm audit --audit-level=moderate
+      continue-on-error: true
+    
+    - name: Upload results
+      if: always()
+      uses: actions/upload-artifact@v3
+      with:
+        name: security-scan-results
+        path: |
+          security_scan_*.log
+          sbom.json
+        retention-days: 30
+    
+    - name: Comment on PR
+      if: github.event_name == 'pull_request' && always()
+      uses: actions/github-script@v6
+      with:
+        script: |
+          const fs = require('fs');
+          let comment = '## 🔒 Supply Chain Security Check\n\n';
+          
+          if ('${{ steps.bash-check.outcome }}' === 'failure') {
+            comment += '❌ Bash security check failed\n';
+          } else {
+            comment += '✅ Bash security check passed\n';
+          }
+          
+          if ('${{ steps.python-check.outcome }}' === 'failure') {
+            comment += '⚠️ Python analysis found issues\n';
+          } else {
+            comment += '✅ Python analysis passed\n';
+          }
+          
+          if ('${{ steps.npm-audit.outcome }}' === 'failure') {
+            comment += '❌ npm audit found vulnerabilities\n';
+          } else {
+            comment += '✅ npm audit passed\n';
+          }
+          
+          github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: comment
+          });
+    
+    - name: Fail if critical issues
+      if: steps.bash-check.outcome == 'failure' || steps.python-check.outcome == 'failure'
+      run: |
+        echo "❌ Critical security issues detected"
+        exit 1

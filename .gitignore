@@ -1,0 +1,58 @@
+# Logs
+*.log
+logs/
+*.out
+
+# Scan results
+_security*.log
+security_scan_*.log
+*_scan.log
+audit.json
+sbom.json
+scan_results/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Test coverage
+.coverage
+coverage/
+.nyc_output/
+
+# Temporary
+/tmp/
+/temp/
+*.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.env
+
+# Credentials
+.env.local
+.env.*.local
+.npmrc
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
