@@ -2,7 +2,15 @@
 
 **Incident response toolkit for the TeamPCP/Mini Shai-Hulud npm supply chain attack campaign**
 
-Detect compromised npm packages, persistence hooks, and malicious dependencies in your projects.
+See... 
+- [TeamPCP compromises NPM maintainer with over 540 packages](https://opensourcemalware.com/blog/teampcp-compromises-npm-maintainer-with-over-540-packages)
+- [Hackers Compromise @antv Packages in Mini Shai-Hulud npm Attack Wave](https://cybersecuritynews.com/hackers-compromise-antv-packages/)
+- [TeamPCP’s Five-Day Siege: How One Stolen Token Cascaded Across GitHub Actions, Checkmarx, VS Code Extensions, and npm](https://phoenix.security/teampcp-supply-chain-attack-trivy-checkmarx-github-actions-npm-canisterworm/)
+- [Weaponizing the Protectors: TeamPCP’s Multi-Stage Supply Chain Attack on Security Infrastructure](https://unit42.paloaltonetworks.com/teampcp-supply-chain-attacks/)
+- [TeamPCP Supply Chain Campaign](https://ramimac.me/teampcp/)
+- [Mini Shai-Hulud Hits AntV: 300+ Malicious npm Packages Published via Compromised Maintainer Account](https://snyk.io/blog/mini-shai-hulud-antv-npm-supply-chain-attack/)
+
+Detects compromised npm packages, persistence hooks, and malicious dependencies in your projects.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Bash](https://img.shields.io/badge/Bash-5.0+-green.svg)](https://www.gnu.org/software/bash/)
