@@ -690,3 +690,15 @@ MIT License - This toolkit is open source and free to use.
 **Status**: Active Threat | **Last Updated**: June 2026 | **Campaign**: TeamPCP/Mini Shai-Hulud
 
 **You are not alone in this. The open source community is fighting back.** 🛡️
+
+---
+
+## Star History
+
+<a href="https://www.star-history.com/pblanton/TeamPCP-ShaiHuludMini-Checker">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=pblanton/TeamPCP-ShaiHuludMini-Checker&style=landscape1&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=pblanton/TeamPCP-ShaiHuludMini-Checker&style=landscape1" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=pblanton/TeamPCP-ShaiHuludMini-Checker&style=landscape1" />
+ </picture>
+</a>
