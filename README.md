@@ -695,10 +695,10 @@ MIT License - This toolkit is open source and free to use.
 
 ## Star History
 
-<a href="https://www.star-history.com/pblanton/TeamPCP-ShaiHuludMini-Checker">
+<a href="https://www.star-history.com/?repos=pblanton%2FTeamPCP-ShaiHuludMini-Checker&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=pblanton/TeamPCP-ShaiHuludMini-Checker&style=landscape1&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=pblanton/TeamPCP-ShaiHuludMini-Checker&style=landscape1" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=pblanton/TeamPCP-ShaiHuludMini-Checker&style=landscape1" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=pblanton/TeamPCP-ShaiHuludMini-Checker&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=pblanton/TeamPCP-ShaiHuludMini-Checker&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=pblanton/TeamPCP-ShaiHuludMini-Checker&type=date&legend=top-left" />
  </picture>
 </a>
